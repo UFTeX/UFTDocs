@@ -1,0 +1,50 @@
+%%
+%% This is file `uftdocs.ins', generated with the docstrip utility.
+%%
+%% Copyright (C) 2016 by UFT
+%%
+%% This is the install script for the uftdocs class.
+%% Running it through TeX (e.g. `tex uftdocs.ins` or
+%% `pdftex -8bit uftdocs.ins`) extracts uftdocs.cls from
+%% uftdocs.dtx.
+%%
+\input docstrip.tex
+\keepsilent
+
+\preamble
+
+This is a generated file.
+
+Copyright (C) 2016 by UFT
+
+This file is part of the uftdocs bundle, distributed for use in
+administrative and academic-bureaucratic documents of the
+Universidade Federal do Tocantins (UFT).
+
+\endpreamble
+
+\askforoverwritefalse
+
+\generate{
+  \file{uftdocs.cls}{\from{uftdocs.dtx}{class}}
+}
+
+\obeyspaces
+\Msg{************************************************************}
+\Msg{*}
+\Msg{* To finish the installation you have to move the following}
+\Msg{* file into a directory searched by TeX:}
+\Msg{*}
+\Msg{*     uftdocs.cls}
+\Msg{*}
+\Msg{* To produce the documentation (uftdocs.pdf), run the file}
+\Msg{* uftdocs.dtx through LaTeX (needs at least two passes):}
+\Msg{*}
+\Msg{*     pdflatex uftdocs.dtx}
+\Msg{*     pdflatex uftdocs.dtx}
+\Msg{*}
+\Msg{* Happy TeXing!}
+\Msg{*}
+\Msg{************************************************************}
+
+\endbatchfile

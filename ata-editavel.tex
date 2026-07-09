@@ -1,0 +1,108 @@
+\documentclass[12pt,geral]{uftdocs}
+
+\address{109 Norte, Avenida NS 15, ALCNO 14, Bloco 3 - Sala 103}
+\cep{77001-090}
+\phone{(63) 3232-8027}
+\mail{comppalmas@uft.edu.br}
+\department{Ciência da Computação}
+\city{Palmas}
+
+% ── Formulário PDF ────────────────────────────────────────────────────────────
+\hypersetup{
+  pdftitle={Ata de Defesa TCC -- UFT Ciência da Computação},
+  pdfauthor={UFT -- Ciência da Computação},
+}
+
+% Campo de texto simples: #1=nome #2=largura #3=altura
+\newcommand{\campo}[3]{%
+  \raisebox{-2pt}{\TextField[name={#1}, width={#2}, height={#3},
+    borderwidth=0.5pt, bordercolor={0 0 0},
+    backgroundcolor={0.95 0.95 0.95}, color={0 0 0},
+    charsize=11pt, multiline=false]{}}%
+}
+
+% Dropdown genérico: #1=nome #2=largura #3=lista de opções
+\newcommand{\dropdown}[3]{%
+  \raisebox{-2pt}{\ChoiceMenu[name={#1}, width={#2}, height=0.55cm,
+    borderwidth=0.5pt, bordercolor={0 0 0},
+    backgroundcolor={0.95 0.95 0.95}, color={0 0 0},
+    charsize=11pt, combo]{}{#3}}%
+}
+
+% ── Título dinâmico com dropdown ──────────────────────────────────────────────
+% A classe usa \local@title, então definimos manualmente após \begin{Form}
+
+\descricao{}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\begin{document}
+\begin{Form}
+
+\title{Ata de defesa Projeto de Graduação}
+\maketitle
+
+% ── Corpo da ata (com numeração de linhas, fiel ao original) ──────────────────
+\begin{linenumbers}[1]
+
+\noindent
+Ao~\dropdown{dia\_ord}{3.2cm}{%
+  Primeiro,Segundo,Terceiro,Quarto,Quinto,Sexto,Sétimo,Oitavo,Nono,Décimo,%
+  Décimo Primeiro,Décimo Segundo,Décimo Terceiro,Décimo Quarto,Décimo Quinto,%
+  Décimo Sexto,Décimo Sétimo,Décimo Oitavo,Décimo Nono,Vigésimo,%
+  Vigésimo Primeiro,Vigésimo Segundo,Vigésimo Terceiro,Vigésimo Quarto,%
+  Vigésimo Quinto,Vigésimo Sexto,Vigésimo Sétimo,Vigésimo Oitavo,%
+  Vigésimo Nono,Trigésimo,Trigésimo Primeiro}
+dia do mês de
+\dropdown{mes}{2.8cm}{%
+  Janeiro,Fevereiro,Março,Abril,Maio,Junho,%
+  Julho,Agosto,Setembro,Outubro,Novembro,Dezembro}
+de~\campo{ano}{1.4cm}{0.55cm}~realizou-se a defesa de Projeto de Graduação,
+da disciplina de
+\dropdown{disciplina2}{5.5cm}{%
+  Projeto de Graduação I,%
+  Projeto de Graduação II}
+do(a) discente \textbf{\campo{nome\_discente}{5.5cm}{0.55cm}},
+do curso de Ciência da Computação do Campus Universitário de Palmas
+da Universidade Federal do Tocantins (UFT), intitulado
+``\campo{titulo\_pg}{\linewidth}{0.55cm}'',
+realizado sob a responsabilidade do Orientador
+\dropdown{titulo\_orient}{1.5cm}{Prof.,Prof.ª}
+\dropdown{grau\_orient}{1.3cm}{Me.,Dr.,Dr.ª,Esp.,Bel.}
+\campo{nome\_orient}{4.5cm}{0.55cm}.
+Atribuíram a Nota Final~\campo{nota\_num}{1.2cm}{0.55cm}
+(\campo{nota\_extenso}{3.5cm}{0.55cm}),
+pelo trabalho, tendo sido considerado
+\dropdown{status}{4.5cm}{%
+  APROVADO,REPROVADO,APROVADO COM RESTRIÇÕES}.
+Nada mais tendo a constar, assinam esta Ata os seguintes componentes
+da banca examinadora:
+
+\end{linenumbers}
+
+% ── Assinaturas (centralizadas, fiel ao original) ─────────────────────────────
+\vskip 48pt
+\begin{center}
+  \rule{6cm}{0.4pt}\\[3pt]
+  \dropdown{titulo\_e1}{1.5cm}{Prof.,Prof.ª}~%
+  \dropdown{grau\_e1}{1.3cm}{Dr.,Dr.ª,Me.,Esp.,Bel.}~%
+  \campo{nome\_e1}{5cm}{0.45cm}
+\end{center}
+
+\vskip 36pt
+\begin{center}
+  \rule{6cm}{0.4pt}\\[3pt]
+  \dropdown{titulo\_e2}{1.5cm}{Prof.,Prof.ª}~%
+  \dropdown{grau\_e2}{1.3cm}{Dr.,Dr.ª,Me.,Esp.,Bel.}~%
+  \campo{nome\_e2}{5cm}{0.45cm}
+\end{center}
+
+\vskip 36pt
+\begin{center}
+  \rule{6cm}{0.4pt}\\[3pt]
+  \dropdown{titulo\_e3}{1.5cm}{Prof.,Prof.ª}~%
+  \dropdown{grau\_e3}{1.3cm}{Dr.,Dr.ª,Me.,Esp.,Bel.}~%
+  \campo{nome\_e3}{5cm}{0.45cm}
+\end{center}
+
+\end{Form}
+\end{document}

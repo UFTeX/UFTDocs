@@ -1,4 +1,4 @@
-\def\filename{uftex2.dtx}
+\def\filename{uftdocs.dtx}
 \def\fileversion{v1.6.1}
 \def\filedate{2016/11/11}
 \NeedsTeXFormat{LaTeX2e}
@@ -99,12 +99,12 @@
 }
 
 \newcommand\monthname{\ifcase\month\or
-  Janeiro\or Fevereiro\or Mar{\c c}o\or Abril\or Maio\or Junho\or
-  Julho\or Agosto\or Setembro\or Outubro\or Novembro\or Dezembro\fi}
+  janeiro\or fevereiro\or mar{\c c}o\or abril\or maio\or junho\or
+  julho\or agosto\or setembro\or outubro\or novembro\or dezembro\fi}
 
 \newcommand\global@monthname{\ifcase\month\or
-  Janeiro\or Fevereiro\or Mar{\c c}o\or Abril\or Maio\or Junho\or
-  Julho\or Agosto\or Setembro\or Outubro\or Novembro\or Dezembro\fi}
+  janeiro\or fevereiro\or mar{\c c}o\or abril\or maio\or junho\or
+  julho\or agosto\or setembro\or outubro\or novembro\or dezembro\fi}
 
 \def\um{Primeiro}
 \def\dois{Segundo}
@@ -533,6 +533,44 @@ do Projeto de Graduação,  intitulado ``\MakeUppercase{\local@titlePG}'', do(a)
    \colorlet{cor}{azul}
 }
 
+\DeclareOption{uab}{
+\renewcommand\maketitle{
+%\begin{vwcol}[widths={0.1,0.5},rule=1pt] 
+\newpage
+\thispagestyle{empty}
+\noindent
+\begin{minipage}{.22\textwidth}
+\centering
+\includegraphics[scale=.53]{logo-uab}
+\end{minipage}
+\begin{minipage}{.57\textwidth}
+\begin{flushright}\renewcommand{\familydefault}{\sfdefault}\normalfont
+UNIVERSIDADE FEDERAL DO {\bf TOCANTINS} \vspace{-.4\baselineskip} \\
+CAMPUS DE {\bf\MakeUppercase \local@city} \vspace{-.4\baselineskip} \\
+CURSO DE  {\bf\MakeUppercase \local@department} \vspace{-.4\baselineskip}\\
+\noindent\makebox[\linewidth]{\rule{\textwidth}{.5pt}}\vspace{-.4\baselineskip}
+\small\fontfamily{phv}\fontseries{mc}\selectfont
+\local@address\ | \local@cep\ | \local@city /TO \vspace{-.4\baselineskip} \\
+\local@phone\ | www.uft.edu.br | \local@mail 
+\end{flushright}
+\end{minipage}% This must go next to `\end{minipage}`
+\begin{minipage}{.2\textwidth}
+\centering
+\includegraphics[scale=.3]{logouft}
+\end{minipage}
+ %\end{vwcol}
+ 
+\begin{center}
+\mybox{\MakeUppercase{\bf\local@title}}
+\end{center}
+      \hfill%
+	\begin{minipage}{0.5\textwidth}
+		\it\local@descricao
+	\end{minipage}
+	%\vspace{\baselineskip}
+}
+}
+
 \DeclareOption{consepe}{
    \colorlet{cor}{verde}
 }
@@ -540,6 +578,48 @@ do Projeto de Graduação,  intitulado ``\MakeUppercase{\local@titlePG}'', do(a)
 \DeclareOption{geral}{
    \colorlet{cor}{amarelo}
    \colorlet{cortexto}{preto}
+}
+
+\DeclareOption{TCE}{
+   \colorlet{cor}{white}
+   \colorlet{cortexto}{preto}
+
+\renewcommand\maketitle{
+%\begin{vwcol}[widths={0.1,0.5},rule=1pt] 
+\newpage
+\thispagestyle{empty}
+\noindent
+\begin{minipage}{.22\textwidth}
+\centering
+\includegraphics[scale=.53]{logo-uab}
+\end{minipage}
+\begin{minipage}{.57\textwidth}
+\begin{flushright}\renewcommand{\familydefault}{\sfdefault}\normalfont
+UNIVERSIDADE FEDERAL DO {\bf TOCANTINS} \vspace{-.4\baselineskip} \\
+CAMPUS DE {\bf\MakeUppercase \local@city} \vspace{-.4\baselineskip} \\
+CURSO DE  {\bf\MakeUppercase \local@department} \vspace{-.4\baselineskip}\\
+\noindent\makebox[\linewidth]{\rule{\textwidth}{.5pt}}\vspace{-.4\baselineskip}
+\small\fontfamily{phv}\fontseries{mc}\selectfont
+\local@address\ | \local@cep\ | \local@city /TO \vspace{-.4\baselineskip} \\
+\local@phone\ | www.uft.edu.br | \local@mail 
+\end{flushright}
+\end{minipage}% This must go next to `\end{minipage}`
+\begin{minipage}{.2\textwidth}
+\centering
+\includegraphics[scale=.3]{logouft}
+\end{minipage}
+ %\end{vwcol}
+ 
+\begin{center}
+\setstretch{1.0}
+\mybox{\MakeUppercase{\bf\local@title}}
+\end{center}
+      \hfill%
+	\begin{minipage}{0.5\textwidth}
+		\it\local@descricao
+	\end{minipage}
+	%\vspace{\baselineskip}
+}
 }
 
 \DeclareOption{titlewithdate}{
