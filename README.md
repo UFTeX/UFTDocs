@@ -25,6 +25,17 @@ pdflatex meu-documento.tex
 
 Não é necessário BibTeX. Documentos com `\makeAtaPG`/`\makeAtaPGnota` usam numeração de linha (`lineno`) e não precisam de passagens extras.
 
+### Para quem mantém a classe
+
+O arquivo-fonte é o `uftdocs.dtx`; o `uftdocs.cls` é gerado a partir dele. Para alterar a classe, edite o `.dtx` e regenere:
+
+```bash
+pdflatex uftdocs.ins     # gera uftdocs.cls
+pdflatex uftdocs.dtx     # gera o manual uftdocs.pdf (rode duas vezes)
+```
+
+Depois de regenerar, copie o `uftdocs.cls` também para a pasta `Pacote gerar atas automaticamente/`.
+
 ## 3. Opções de Classe
 
 ```latex
@@ -73,8 +84,8 @@ Devem ser declarados no **preâmbulo**, antes de `\begin{document}`.
 | `\author{#1}{#2}` | Nome, Sobrenome | Discente/autor(a) principal. **Não repetível** — cada chamada sobrescreve a anterior. | `\author{Ana}{Pereira}` |
 | `\advisor{#1}{#2}{#3}{#4}` | Título, Nome, Sobrenome, Grau | Orientador. Repetível para coorientador(es). | `\advisor{Prof.}{Carlos}{Rocha}{Dr.}` |
 | `\examiner{#1}{#2}{#3}` | Título, Nome, Sobrenome | Membro da banca. Repetível. **Atenção:** internamente o nome é montado na ordem Título Sobrenome Nome. | `\examiner{Prof.}{João}{Silva}` |
-| `\status{#1}` | Texto | Resultado da avaliação (ex.: aprovado). Usado por `\makeAtaPG`/`\makeAtaPGnota`. | `\status{aprovado}` |
-| `\nota{#1}{#2}` | Número, Extenso | Nota final numérica e por extenso. Usado por `\makeAtaPGnota`. | `\nota{9,5}{nove vírgula cinco}` |
+| `\status{#1}` | Texto | Resultado da avaliação (ex.: aprovado). Usado por `\makeAtaPG`/`\makeAtaPGnota`. Opcional: sem ele, a ata sai com uma linha em branco para preencher à mão. | `\status{aprovado}` |
+| `\nota{#1}{#2}` | Número, Extenso | Nota final numérica e por extenso. Usado por `\makeAtaPGnota`. Opcional: sem ela, a ata sai com linhas em branco para preencher à mão. | `\nota{9,5}{nove vírgula cinco}` |
 | `\class{#1}` | `TCC1`\|`TCC2`\|`ES` | Aceita **apenas** esses três valores. Qualquer outro deixa o campo indefinido e quebra a compilação dos comandos da Seção 6. | `\class{TCC1}` |
 | `\titlePG{#1}` | Título do TCC | Título do Projeto de Graduação. Sua simples presença sinaliza aos comandos da Seção 6 que é um PG, não uma disciplina comum. | `\titlePG{Somadores Aproximados em FPGA}` |
 | `\term{#1}{#2}` | Ano, Semestre | Período letivo. Usado por `\makeDeclaracaoPG`. | `\term{2025}{2}` |
@@ -109,10 +120,10 @@ Estes comandos geram o documento burocrático **inteiro** a partir dos metadados
 
 | Comando | Gera | Metadados necessários |
 | :--- | :--- | :--- |
-| `\makeAtaPG` | Ata de Defesa de Projeto de Graduação, resultado aprovado/reprovado (sem nota). Lista os examinadores com linha de assinatura. | `\class`, `\author`, `\titlePG`, `\advisor` (1+), `\examiner` (1+), `\status`, `\department`, `\city` |
-| `\makeAtaPGnota` | Igual à anterior, mas com nota final numérica. | Os mesmos, **mais** `\nota` |
+| `\makeAtaPG` | Ata de Defesa de Projeto de Graduação, resultado aprovado/reprovado (sem nota). Lista os examinadores com linha de assinatura. | `\class`, `\author`, `\titlePG`, `\advisor` (1+), `\examiner` (1+), `\department`, `\city`; `\status` é opcional |
+| `\makeAtaPGnota` | Igual à anterior, mas com nota final numérica. | Os mesmos; `\nota` é opcional |
 | `\makeRecomendacao` | Uma folha de recomendações por examinador (um `\maketitle` + uma página por `\examiner`), com área pautada para anotações manuscritas e linha de assinatura. | `\class`, `\author`, `\titlePG`, `\advisor` (1+), `\examiner` (1+), `\department`, `\city` |
-| `\makeDeclaracaoPG` | Duas declarações em sequência: (1) participação em banca, repetida por `\examiner`; (2) orientação, com texto condicional conforme `\titlePG` esteja ou não definido. | `\class`, `\author`, `\advisor` (1+), `\examiner` (1+), `\department`, `\city`, `\term`; `\titlePG` se for um Projeto de Graduação |
+| `\makeDeclaracaoPG` | Duas declarações em sequência: (1) participação em banca, repetida por `\examiner`; (2) orientação, com texto condicional conforme `\titlePG` esteja ou não definido. Sem `\examiner`, gera só a declaração de orientação (caso do Estágio Supervisionado, ver `declaracao_estagio.tex`). O nome antigo `\makeDeclaracao` continua aceito. | `\class`, `\author`, `\advisor` (1+), `\examiner` (0+), `\department`, `\city`, `\term`; `\titlePG` se for um Projeto de Graduação |
 
 ```latex
 \documentclass[12pt, consuni]{uftdocs}
@@ -184,7 +195,6 @@ Para regimentos, resoluções e portarias:
 
 ## 10. Notas e Limitações
 
-* **Bug do dia 30:** o comando interno que escreve a data por extenso (usado em `\makeAtaPG`/`\makeAtaPGnota`) referencia um macro inexistente para o dia 30 do mês. **Documentos datados no dia 30 falham a compilação** com "Undefined control sequence". Até a correção, evite gerar essas atas no dia 30, ou ajuste manualmente a data.
 * `\numberATA` armazena um valor que não é impresso por nenhum comando da classe atualmente.
 * `\author` não é repetível — para documentos com múltiplos discentes, será necessário ajuste manual (a classe não suporta isso nativamente).
 * `\class` só aceita `TCC1`, `TCC2` ou `ES`; qualquer outro valor quebra a compilação dos comandos da Seção 6.

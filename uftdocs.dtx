@@ -152,13 +152,15 @@
 %
 % \DescribeMacro{\status}
 % Resultado da avaliação (aprovado/reprovado etc.), usado por
-% \cs{makeAtaPG} e \cs{makeAtaPGnota}:
+% \cs{makeAtaPG} e \cs{makeAtaPGnota}. Opcional: sem ele, a ata sai com
+% uma linha em branco para preencher à mão:
 % \begin{verbatim}
 % \status{aprovado}
 % \end{verbatim}
 %
 % \DescribeMacro{\nota}
-% Nota final numérica e por extenso, usada por \cs{makeAtaPGnota}:
+% Nota final numérica e por extenso, usada por \cs{makeAtaPGnota}.
+% Opcional: sem ela, a ata sai com linhas em branco para preencher à mão:
 % \begin{verbatim}
 % \nota{9,5}{nove v{\'i}rgula cinco}
 % \end{verbatim}
@@ -246,7 +248,9 @@
 % banca examinadora, repetida uma vez por \cs{examiner}; e (2) uma única
 % declaração de orientação, com texto condicional dependendo de
 % \cs{titlePG} ter sido declarado (Projeto de Graduação) ou não (disciplina
-% comum).
+% comum). Sem \cs{examiner}, gera apenas a declaração de orientação (caso
+% do Estágio Supervisionado). O nome antigo \cs{makeDeclaracao} continua
+% aceito como sinônimo.
 %
 % \DescribeMacro{\linespage}
 % Comando auxiliar usado por \cs{makeRecomendacao} para desenhar uma área
@@ -370,8 +374,8 @@
 %    \begin{macrocode}
 %<*class>
 \def\filename{uftdocs.dtx}
-\def\fileversion{v1.6.1}
-\def\filedate{2016/11/11}
+\def\fileversion{v1.6.2}
+\def\filedate{2026/12/17}
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass {uftdocs} [\filedate\ \fileversion\ Classe personalizada para documentos da UFT]
 
@@ -433,7 +437,7 @@
 
 
 \newcommand{\mybox}[1]{\par\noindent\colorbox{cor}
-{\parbox{\textwidth-2\fboxsep\relax}{\color{cortexto}\centering #1}}}
+{\parbox{\dimexpr\textwidth-2\fboxsep\relax}{\color{cortexto}\centering #1}}}
 
 \renewcommand\title[1]{%
   \global\def\local@title{#1}%
@@ -511,7 +515,7 @@
 
 \newcommand\local@dayname{\ifcase\number\day\or
   \um\or \dois\or \tres\or \quatro\or \cinco\or \seis\or \sete\or \oito\or \nove\or \dez\or
-  \onze\or \doze\or \treze\or \quatorze\or \quinze\or \dezesseis\or \dezessete\or \dezoito\or \dezenove\or \vinte \or \vinteum \or \vintedois\or \vintetres\or \vintequatro\or \vintecinco\or \vinteseis\or \vintesete\or \vinteoito \or \vintenove \or \trinte\or \trintaum \fi}
+  \onze\or \doze\or \treze\or \quatorze\or \quinze\or \dezesseis\or \dezessete\or \dezoito\or \dezenove\or \vinte \or \vinteum \or \vintedois\or \vintetres\or \vintequatro\or \vintecinco\or \vinteseis\or \vintesete\or \vinteoito \or \vintenove \or \trinta\or \trintaum \fi}
 
 \newcommand{\descricao}[1]{
   \global\def\local@descricao{#1}
@@ -608,6 +612,8 @@ CURSO DE  {\bf\MakeUppercase \local@department} \vspace{-.4\baselineskip}\\
   \global\advance\@examiner by 1
 }
 
+% Sem \status, a ata sai com uma linha em branco para preencher à mão
+\def\local@status{\rule{4cm}{.4pt}}
 \newcommand\status[1]{%
   \global\def\local@status{#1}%
 }
@@ -636,6 +642,9 @@ CURSO DE  {\bf\MakeUppercase \local@department} \vspace{-.4\baselineskip}\\
   \global\def\local@numberATA{#1}%
 }
 
+% Sem \nota, a ata sai com linhas em branco para preencher à mão
+\def\local@notanumero{\rule{1.5cm}{.4pt}}
+\def\local@notaextenso{\rule{4cm}{.4pt}}
 \newcommand\nota[2]{%
   \global\def\local@notanumero{#1}%
   \global\def\local@notaextenso{#2}%
@@ -652,7 +661,7 @@ CURSO DE  {\bf\MakeUppercase \local@department} \vspace{-.4\baselineskip}\\
 \maketitle
 
 \begin{linenumbers}
-\noindent Ao \local@dayname\ dia do mês de \global@monthname\ de \number\year\, realizou-se a defesa de Projeto de Graduação, da disciplina de \local@class\ do(a) discente {\bf \@authname\ \@authsurn }, do curso de \local@department\, do Campus Universiário de \local@city\, da Universidade Federal do Tocantins (UFT), intitulado ``\MakeUppercase{\local@titlePG}'', realizado sob a responsabilidade do  
+\noindent Ao \local@dayname\ dia do mês de \global@monthname\ de \number\year\, realizou-se a defesa de Projeto de Graduação, da disciplina de \local@class\ do(a) discente {\bf \@authname\ \@authsurn }, do curso de \local@department\, do Campus Universitário de \local@city\, da Universidade Federal do Tocantins (UFT), intitulado ``\MakeUppercase{\local@titlePG}'', realizado sob a responsabilidade do  
  \count1=0
     %\toks@={}
     \@whilenum \count1<\@advisor \do{%
@@ -693,7 +702,7 @@ os quais após avaliação, consideraram o(a) discente \MakeUppercase{\local@sta
 \maketitle
 
 \begin{linenumbers}
-\noindent Ao \local@dayname\ dia do mês de \global@monthname\ de \number\year\, realizou-se a defesa de Projeto de Graduação, da disciplina de \local@class\ do(a) discente {\bf \@authname\ \@authsurn }, do curso de \local@department\, do Campus Universiário de \local@city\, da Universidade Federal do Tocantins (UFT), intitulado ``\MakeUppercase{\local@titlePG}'', realizado sob a responsabilidade do  
+\noindent Ao \local@dayname\ dia do mês de \global@monthname\ de \number\year\, realizou-se a defesa de Projeto de Graduação, da disciplina de \local@class\ do(a) discente {\bf \@authname\ \@authsurn }, do curso de \local@department\, do Campus Universitário de \local@city\, da Universidade Federal do Tocantins (UFT), intitulado ``\MakeUppercase{\local@titlePG}'', realizado sob a responsabilidade do  
  \count1=0
     %\toks@={}
     \@whilenum \count1<\@advisor \do{%
@@ -756,7 +765,7 @@ os quais após avaliação, consideraram o(a) discente \MakeUppercase{\local@sta
         \@whilenum \count2<\@examiner \do { %\renewcommand{\baselinestretch}{1.5} 
 \maketitle
 
-Recomendações exigidas do trabalho intitulado ``\MakeUppercase{\local@titlePG}'', na disciplina de \local@class\ do(a) discente \@authname\ \@authsurn\, do curso de \local@department\, do Campus Universiário de \local@city\, da Universidade Federal do Tocantins (UFT), sob a responsabilidade do  
+Recomendações exigidas do trabalho intitulado ``\MakeUppercase{\local@titlePG}'', na disciplina de \local@class\ do(a) discente \@authname\ \@authsurn\, do curso de \local@department\, do Campus Universitário de \local@city\, da Universidade Federal do Tocantins (UFT), sob a responsabilidade do  
  \count1=0
     %\toks@={}
     \@whilenum \count1<\@advisor \do{%
@@ -796,7 +805,7 @@ Recomendações exigidas do trabalho intitulado ``\MakeUppercase{\local@titlePG}
 
 \newcommand\makeDeclaracaoPG{
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\title{Declaração de pariticipação de banca examinadora de \local@class\ }
+\title{Declaração de participação de banca examinadora de \local@class\ }
 \descricao{}
 
 \toks@={}
@@ -807,7 +816,7 @@ Recomendações exigidas do trabalho intitulado ``\MakeUppercase{\local@titlePG}
 %\begin{linenumbers}
 Declaro para os devidos fins de direito, que o(a) 
 \protect\csname uftExaminer:\the\count2 \endcsname\ 
- foi avaliador(a) na banca examinadora  da disciplina de \local@class\ do(a) discente {\bf \@authname\ \@authsurn }, do curso de \local@department\, do Campus Universiário de \local@city\, da Universidade Federal do Tocantins (UFT), intitulado ``\MakeUppercase{\local@titlePG}'', realizado sob a responsabilidade do  
+ foi avaliador(a) na banca examinadora  da disciplina de \local@class\ do(a) discente {\bf \@authname\ \@authsurn }, do curso de \local@department\, do Campus Universitário de \local@city\, da Universidade Federal do Tocantins (UFT), intitulado ``\MakeUppercase{\local@titlePG}'', realizado sob a responsabilidade do  
  \count1=0
     %\toks@={}
     \@whilenum \count1<\@advisor \do{%
@@ -871,9 +880,9 @@ Declaro para os devidos fins de direito, que o(a)
         \csname uftAdvisorSurname:\the\count1 \endcsname \ foi \MakeLowercase{\local@coadvisorstring}
     \fi
     \advance\count1 by 1}
-    \ifnum0=\@titlePG do(a) discente \@authname\ \@authsurn , na disciplina de \local@class\  do curso de \local@department , semestre letivo \@termyear\ / \@termnumber , Campus Universiário de \local@city , da Universidade Federal do Tocantins (UFT). 
+    \ifnum0=\@titlePG do(a) discente \@authname\ \@authsurn , na disciplina de \local@class\  do curso de \local@department , semestre letivo \@termyear\ / \@termnumber , Campus Universitário de \local@city , da Universidade Federal do Tocantins (UFT). 
     \else
-do Projeto de Graduação,  intitulado ``\MakeUppercase{\local@titlePG}'', do(a) discente \@authname\ \@authsurn , na disciplina de \local@class\  do curso de \local@department , semestre letivo \@termyear\ / \@termnumber , Campus Universiário de \local@city , da Universidade Federal do Tocantins (UFT).
+do Projeto de Graduação,  intitulado ``\MakeUppercase{\local@titlePG}'', do(a) discente \@authname\ \@authsurn , na disciplina de \local@class\  do curso de \local@department , semestre letivo \@termyear\ / \@termnumber , Campus Universitário de \local@city , da Universidade Federal do Tocantins (UFT).
     \fi   \par
 \vspace{2.5cm}
 \begin{flushright}
@@ -1045,6 +1054,9 @@ CURSO DE  {\bf\MakeUppercase \local@department} \vspace{-.4\baselineskip}\\
 		}
 	
 	
+% Nome usado em versões antigas do exemplo declaracao_estagio.tex
+\newcommand\makeDeclaracao{\makeDeclaracaoPG}
+
 \endinput
 %</class>
 %    \end{macrocode}
